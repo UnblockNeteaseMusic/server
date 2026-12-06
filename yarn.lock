@@ -866,9 +866,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yao-pkg/pkg-fetch@npm:3.6.8":
-  version: 3.6.8
-  resolution: "@yao-pkg/pkg-fetch@npm:3.6.8"
+"@yao-pkg/pkg-fetch@npm:3.6.10":
+  version: 3.6.10
+  resolution: "@yao-pkg/pkg-fetch@npm:3.6.10"
   dependencies:
     picocolors: ^1.1.0
     progress: ^2.0.3
@@ -878,20 +878,20 @@ __metadata:
     yargs: ^16.2.0
   bin:
     pkg-fetch: lib-es5/bin.js
-  checksum: 1b68b18d94428f0046df2fa6487e9cedf41ae647f8f24bf1fe482e1f6936162337a30ed6fe1f4dd445ba60e29557e6ccc942addb6e20ab9af0cd69a896bfa3e1
+  checksum: c0794e6000afae09e15c77686216d331d922397d031bf75715ce0624a4ababbcb1927bb9bb45f2fd824f38a39ccc6f23b6b6728a20769a6aded0fee47b784356
   languageName: node
   linkType: hard
 
 "@yao-pkg/pkg@npm:^6.26.0":
-  version: 6.26.0
-  resolution: "@yao-pkg/pkg@npm:6.26.0"
+  version: 6.26.3
+  resolution: "@yao-pkg/pkg@npm:6.26.3"
   dependencies:
     "@babel/generator": ^7.23.0
     "@babel/parser": ^7.23.0
     "@babel/traverse": ^7.23.0
     "@babel/types": ^7.23.0
     "@roberts_lando/vfs": ^0.4.0
-    "@yao-pkg/pkg-fetch": 3.6.8
+    "@yao-pkg/pkg-fetch": 3.6.10
     esbuild: ^0.28.1
     into-stream: ^9.1.0
     multistream: ^4.1.0
@@ -907,7 +907,7 @@ __metadata:
     unzipper: ^0.12.3
   bin:
     pkg: lib-es5/bin.js
-  checksum: a51f4f0bae5e4e128b6314585c5a2cd93fe472de24c9e9b7db5abbe615bed902932aefba0868252691e8dba011a506fdb94c42dbf14de9ac93019abe44c2d676
+  checksum: b5a541c588c2d5970c96d9db0c7f8285afc6ade8e1ae5b939b0384519e23b0c58a2dfa9a4a7ded732dbbaa336de831e7aa086e30af8ddb3eed29e234ae2d7ba9
   languageName: node
   linkType: hard
 
