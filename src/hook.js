@@ -107,6 +107,7 @@ hook.target.path = new Set([
 	'/api/search/complex/page',
 	'/api/search/pc/complex/get',
 	'/api/search/pc/complex/page',
+	'/api/search/pc/complex/page/v3',
 	'/api/search/song/list/page',
 	'/api/search/song/page',
 	'/api/cloudsearch/pc',
