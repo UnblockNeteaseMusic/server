@@ -8,7 +8,7 @@ const headers = {
 	referer: 'https://h5.nf.migu.cn/',
 	ua: 'Android_migu',
 	version: '6.8.8',
-	aversionid: (process.env.MIGU_COOKIE || '').replace(/^(["'])(.*)\1$/, '$2'),
+	aversionid: process.env.MIGU_COOKIE || '',
 	channel: '014021I',
 	subchannel: '014021I',
 };
