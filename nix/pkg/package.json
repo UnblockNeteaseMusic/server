@@ -4,6 +4,6 @@
 	"private": true,
 	"description": "Pins @yao-pkg/pkg and its dependency tree for the Nix dev shell",
 	"dependencies": {
-		"@yao-pkg/pkg": "6.26.0"
+		"@yao-pkg/pkg": "6.26.1"
 	}
 }
