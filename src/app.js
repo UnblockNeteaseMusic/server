@@ -117,13 +117,15 @@ if (config.endpoint) server.whitelist.push(escape(config.endpoint));
 // hosts['httpdns.n.netease.com'] = random(['59.111.179.213', '59.111.179.214'])
 
 const dns = (host) =>
-	new Promise((resolve, reject) =>
-		require('dns').lookup(host, { all: true }, (error, records) =>
-			error
-				? reject(error)
-				: resolve(records.map((record) => record.address))
-		)
-	);
+	config.forceHost
+		? Promise.resolve([config.forceHost])
+		: new Promise((resolve, reject) =>
+				require('dns').lookup(host, { all: true }, (error, records) =>
+					error
+						? reject(error)
+						: resolve(records.map((record) => record.address))
+				)
+			);
 const httpdns = (host) =>
 	require('./request')('POST', 'http://music.httpdns.c.163.com/d', {}, host)
 		.then((response) => response.json())
