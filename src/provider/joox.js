@@ -1,6 +1,7 @@
 const insure = require('./insure');
 const select = require('./select');
 const request = require('../request');
+const { md5 } = require('../crypto');
 const { getManagedCacheStorage } = require('../cache');
 
 const headers = {
@@ -25,7 +26,7 @@ const format = (song) => {
 	return {
 		id: song.id,
 		name: song.name || '',
-		duration: (parseInt(song.playtime) || 0) * 1000,
+		duration: (parseInt(song.play_duration ?? song.playtime) || 0) * 1000,
 		album: {
 			id: song.album_id,
 			name: song.album_name || '',
@@ -60,38 +61,38 @@ const search = (info) => {
 };
 
 const track = (id) => {
-	const url =
-		'https://api.joox.com/web-fcgi-bin/web_get_songinfo?' +
-		'songid=' +
-		id +
-		'&country=hk&lang=zh_TW&from_type=-1&channel_id=-1&_=' +
-		new Date().getTime();
+	const params = {
+		country: 'hk',
+		lang: 'zh_TW',
+		lyric: '1',
+		fs: '1',
+		im: '0',
+	};
+	const uid = headers.cookie.match(/(?:^|;\s*)wmid=([^;]*)/);
+	const usk = headers.cookie.match(/(?:^|;\s*)session_key=([^;]*)/);
+	if (uid && uid[1]) params.uid = uid[1];
+	if (usk && usk[1]) params.usk = usk[1];
+	const query = Object.entries(params)
+		.map(([key, value]) => `${key}=${encodeURIComponent(value)}`)
+		.join('&');
+	// The ID is signed last, but sent only in the path without URL encoding.
+	const secret = md5.digest(
+		`Jo0x@t3Nc3nT${query}&id=${encodeURIComponent(id)}`
+	);
+	const url = `https://cache.api.joox.com/openjoox2/v1/track/${id}?${query}&secret=${secret}`;
 
 	return request('GET', url, headers)
 		.then((response) => response.body())
 		.then((body) => {
-			const jsonBody = JSON.parse(
-				body.replace(/^MusicInfoCallback\(/, '').replace(/\);?$/, '')
-			);
-			const candidateFields = [
-				'master_tapeUrl',
-				'master_tapeURL',
-				'master_tape_url',
-				'hiresUrl',
-				'hiresURL',
-				'hires_url',
-				'flacUrl',
-				'flacURL',
-				'flac_url',
-				'r320Url',
-				'r192Url',
-				'mp3Url',
-				'm4aUrl',
-			];
-
-			const songUrl = candidateFields
-				.map((field) => jsonBody[field])
-				.find((url) => url && String(url).startsWith('http'));
+			const jsonBody = JSON.parse(body);
+			// NOTE: ignore error_code 9009002.
+			// VIP playback flags do not invalidate a nonempty play_url_list.
+			const songUrl = Array.isArray(jsonBody.play_url_list)
+				? jsonBody.play_url_list.find(
+						(url) =>
+							typeof url === 'string' && /^https?:\/\//.test(url)
+					)
+				: null;
 
 			if (songUrl) return songUrl;
 			else return Promise.reject();
