@@ -42,7 +42,7 @@ jobs:
                   provenance: mode=max
                   sbom: true
                   tags: ${{ inputs.tags }}
-            - uses: DeterminateSystems/determinate-nix-action@4b040423529d49b1a19ba918742e0aa9aa95031a # v3.24.3
+            - uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
             - name: Sign the image by its digest
               run: nix develop -c cosign sign --yes "${IMAGE}@${DIGEST}"
               env:
