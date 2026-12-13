@@ -1,16 +1,7 @@
 name: Release
 
-# A tag vX.Y.Z (pushed by release-pr.yml after the release pull request is merged) builds and signs
-# the executables and creates the draft release with them attached and the notes: the TL; DR; and
-# the lists of the section, then the new contributors and the full changelog link that GitHub
-# writes. Releases are immutable, so the draft is complete before anyone can publish it.
-#
-# A maintainer publishes the draft. That publishes the npm package (npm trusted publishing, no
-# token), the GitHub Packages package and the Docker image (signed with cosign). Each publishing
-# job has its own environment, whose rules keep its credentials to release runs.
-#
-# Manual run: rehearse. It builds every executable and publishes nothing. To redo a failed tag
-# run, re-run it; a draft that exists must be deleted first.
+# Tag: validate, build and sign the draft. Manual run: build only.
+# Publish the draft to ship npm, GitHub Packages and Docker in parallel.
 on:
     push:
         tags: ['v[0-9]*']
@@ -44,11 +35,34 @@ jobs:
 
     binaries:
         needs: check
-        # A rehearsal has no check; a published release builds nothing here.
-        if: ${{ !cancelled() && github.event_name != 'release' && needs.check.result != 'failure' }}
-        permissions:
-            contents: read
-        uses: ./.github/workflows/binaries.yml
+        if: ${{ !cancelled() && (needs.check.result == 'success' || github.event_name == 'workflow_dispatch') }}
+        name: binary (${{ matrix.target }})
+        runs-on: ${{ matrix.runner }}
+        timeout-minutes: 30
+        strategy:
+            fail-fast: false
+            matrix:
+                # Linux builds the Linux and Windows files, since pkg downloads the Node.js binary of
+                # each target. macOS builds its own, which needs codesign.
+                include:
+                    - { target: linux-arm64, runner: ubuntu-26.04-arm }
+                    - { target: linux-x64, runner: ubuntu-26.04-arm }
+                    - { target: win-arm64, runner: ubuntu-26.04-arm }
+                    - { target: win-x64, runner: ubuntu-26.04-arm }
+                    - { target: macos-arm64, runner: macos-26 }
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+            - run: nix develop -c scripts/ci/binary.sh "$TARGET"
+              env:
+                  TARGET: ${{ matrix.target }}
+            - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+              with:
+                  name: binary-${{ matrix.target }}
+                  path: dist/
+                  if-no-files-found: error
 
     draft:
         if: github.event_name == 'push'
@@ -134,12 +148,38 @@ jobs:
 
     docker:
         if: github.event_name == 'release'
+        runs-on: ubuntu-26.04-arm
+        timeout-minutes: 60
+        environment: dockerhub
         permissions:
             contents: read
             id-token: write
-        uses: ./.github/workflows/docker.yml
-        with:
-            tags: |
-                pan93412/unblock-netease-music-enhanced:latest
-                pan93412/unblock-netease-music-enhanced:release
-                pan93412/unblock-netease-music-enhanced:${{ github.event.release.tag_name }}
+        env:
+            IMAGE: pan93412/unblock-netease-music-enhanced
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+            - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+            - uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+              with:
+                  username: ${{ secrets.DOCKERHUB_USERNAME }}
+                  password: ${{ secrets.DOCKERHUB_TOKEN }}
+            - id: build
+              uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+              with:
+                  context: .
+                  platforms: linux/amd64,linux/arm64,linux/arm/v6,linux/arm/v7
+                  push: true
+                  provenance: mode=max
+                  sbom: true
+                  tags: |
+                      ${{ env.IMAGE }}:latest
+                      ${{ env.IMAGE }}:release
+                      ${{ env.IMAGE }}:${{ github.event.release.tag_name }}
+            - uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
+            - name: Sign the image by its digest
+              run: nix develop -c cosign sign --yes "${IMAGE}@${DIGEST}"
+              env:
+                  DIGEST: ${{ steps.build.outputs.digest }}
