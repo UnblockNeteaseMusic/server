@@ -1,0 +1,44 @@
+name: CodeQL
+
+on:
+    push:
+        branches: [enhanced]
+    pull_request:
+        branches: [enhanced]
+        types: [opened, synchronize, reopened, ready_for_review, labeled]
+    merge_group:
+    schedule:
+        - cron: '11 16 * * 1'
+
+permissions: {}
+
+# A label unrelated to CodeQL must not cancel a scan in progress.
+concurrency:
+    group: codeql-${{ github.event.action == 'labeled' && github.run_id || github.ref }}
+    cancel-in-progress: true
+
+jobs:
+    analyze:
+        # Apply the codeql:rescan label to scan a PR opened before this workflow existed.
+        if: github.event.action != 'labeled' || github.event.label.name == 'codeql:rescan'
+        name: Analyze (${{ matrix.language }})
+        runs-on: ubuntu-latest
+        timeout-minutes: 30
+        permissions:
+            contents: read
+            security-events: write
+        strategy:
+            fail-fast: false
+            matrix:
+                language: [actions, javascript-typescript]
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+              with:
+                  languages: ${{ matrix.language }}
+                  build-mode: none
+            - uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
+              with:
+                  category: /language:${{ matrix.language }}
