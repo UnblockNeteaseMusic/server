@@ -16,19 +16,26 @@ concurrency:
     cancel-in-progress: true
 
 jobs:
-    check:
-        name: ${{ matrix.task }}
-        strategy:
-            fail-fast: false
-            matrix:
-                include:
-                    - { task: lint, runner: ubuntu-slim }
-                    - { task: test, runner: ubuntu-26.04-arm }
-        runs-on: ${{ matrix.runner }}
+    lint:
+        runs-on: ubuntu-slim
         timeout-minutes: 15
         steps:
             - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
               with:
                   persist-credentials: false
             - uses: ./.github/actions/setup
-            - run: nix develop -c scripts/ci/${{ matrix.task }}.sh
+            - parallel:
+                  - name: Lint workflows
+                    run: nix develop -c scripts/ci/lint.sh workflows
+                  - name: Check formatting
+                    run: nix develop -c scripts/ci/lint.sh format
+
+    test:
+        runs-on: ubuntu-26.04-arm
+        timeout-minutes: 15
+        steps:
+            - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+              with:
+                  persist-credentials: false
+            - uses: ./.github/actions/setup
+            - run: nix develop -c scripts/ci/test.sh
