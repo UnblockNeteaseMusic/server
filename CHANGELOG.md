@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.30.0 (2026-12-14)
+
+### TL; DR;
+- Replace the root CA
+- Restore JOOX playback
+- Restore Migu song search and playback
+- Handle the desktop client's v3 search response
+
+### Breaking changes
+- [Replace the root CA](https://github.com/UnblockNeteaseMusic/server/commit/911aa6886a0105ad02aa028c612b308460372668)
+   The root CA `ca.crt` and the default certificate `server.crt` and `server.key` are new, because the key of the old root CA was lost. The root CA is valid until 2031-11-24 and the default certificate until 2027-11-25.
+
+   Install the new `ca.crt` in the system and in the client of Netease Cloud Music, and remove the old root CA. The old root CA no longer signs any certificate.
+
+### Fixes
+- [Restore JOOX playback](https://github.com/UnblockNeteaseMusic/server/commit/ccc88e2717dc909bbdb6df0c99bcd4e1508fed0a)
+- [Restore Migu song search and playback](https://github.com/UnblockNeteaseMusic/server/commit/4b0607fdd3c8c568fb376ee36ff9ae1d133078a4)
+- [Handle the desktop client's v3 search response](https://github.com/UnblockNeteaseMusic/server/commit/b6350132f0f3f3ba89e24d2d6bf920d1db3e2398)
+
 ## 0.29.0 (2026-11-25)
 
 ### TL; DR;
