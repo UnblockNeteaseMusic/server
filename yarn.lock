@@ -424,106 +424,106 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@swc/core-darwin-arm64@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-darwin-arm64@npm:1.16.22"
+"@swc/core-darwin-arm64@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-darwin-arm64@npm:1.16.30"
   conditions: os=darwin & cpu=arm64
   languageName: node
   linkType: hard
 
-"@swc/core-darwin-x64@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-darwin-x64@npm:1.16.22"
+"@swc/core-darwin-x64@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-darwin-x64@npm:1.16.30"
   conditions: os=darwin & cpu=x64
   languageName: node
   linkType: hard
 
-"@swc/core-linux-arm-gnueabihf@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-arm-gnueabihf@npm:1.16.22"
+"@swc/core-linux-arm-gnueabihf@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-arm-gnueabihf@npm:1.16.30"
   conditions: os=linux & cpu=arm
   languageName: node
   linkType: hard
 
-"@swc/core-linux-arm64-gnu@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-arm64-gnu@npm:1.16.22"
+"@swc/core-linux-arm64-gnu@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-arm64-gnu@npm:1.16.30"
   conditions: os=linux & cpu=arm64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@swc/core-linux-arm64-musl@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-arm64-musl@npm:1.16.22"
+"@swc/core-linux-arm64-musl@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-arm64-musl@npm:1.16.30"
   conditions: os=linux & cpu=arm64 & libc=musl
   languageName: node
   linkType: hard
 
-"@swc/core-linux-ppc64-gnu@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-ppc64-gnu@npm:1.16.22"
+"@swc/core-linux-ppc64-gnu@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-ppc64-gnu@npm:1.16.30"
   conditions: os=linux & cpu=ppc64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@swc/core-linux-s390x-gnu@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-s390x-gnu@npm:1.16.22"
+"@swc/core-linux-s390x-gnu@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-s390x-gnu@npm:1.16.30"
   conditions: os=linux & cpu=s390x & libc=glibc
   languageName: node
   linkType: hard
 
-"@swc/core-linux-x64-gnu@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-x64-gnu@npm:1.16.22"
+"@swc/core-linux-x64-gnu@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-x64-gnu@npm:1.16.30"
   conditions: os=linux & cpu=x64 & libc=glibc
   languageName: node
   linkType: hard
 
-"@swc/core-linux-x64-musl@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-linux-x64-musl@npm:1.16.22"
+"@swc/core-linux-x64-musl@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-linux-x64-musl@npm:1.16.30"
   conditions: os=linux & cpu=x64 & libc=musl
   languageName: node
   linkType: hard
 
-"@swc/core-win32-arm64-msvc@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-win32-arm64-msvc@npm:1.16.22"
+"@swc/core-win32-arm64-msvc@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-win32-arm64-msvc@npm:1.16.30"
   conditions: os=win32 & cpu=arm64
   languageName: node
   linkType: hard
 
-"@swc/core-win32-ia32-msvc@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-win32-ia32-msvc@npm:1.16.22"
+"@swc/core-win32-ia32-msvc@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-win32-ia32-msvc@npm:1.16.30"
   conditions: os=win32 & cpu=ia32
   languageName: node
   linkType: hard
 
-"@swc/core-win32-x64-msvc@npm:1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core-win32-x64-msvc@npm:1.16.22"
+"@swc/core-win32-x64-msvc@npm:1.16.30":
+  version: 1.16.30
+  resolution: "@swc/core-win32-x64-msvc@npm:1.16.30"
   conditions: os=win32 & cpu=x64
   languageName: node
   linkType: hard
 
 "@swc/core@npm:^1.16.22":
-  version: 1.16.22
-  resolution: "@swc/core@npm:1.16.22"
+  version: 1.16.30
+  resolution: "@swc/core@npm:1.16.30"
   dependencies:
-    "@swc/core-darwin-arm64": 1.16.22
-    "@swc/core-darwin-x64": 1.16.22
-    "@swc/core-linux-arm-gnueabihf": 1.16.22
-    "@swc/core-linux-arm64-gnu": 1.16.22
-    "@swc/core-linux-arm64-musl": 1.16.22
-    "@swc/core-linux-ppc64-gnu": 1.16.22
-    "@swc/core-linux-s390x-gnu": 1.16.22
-    "@swc/core-linux-x64-gnu": 1.16.22
-    "@swc/core-linux-x64-musl": 1.16.22
-    "@swc/core-win32-arm64-msvc": 1.16.22
-    "@swc/core-win32-ia32-msvc": 1.16.22
-    "@swc/core-win32-x64-msvc": 1.16.22
+    "@swc/core-darwin-arm64": 1.16.30
+    "@swc/core-darwin-x64": 1.16.30
+    "@swc/core-linux-arm-gnueabihf": 1.16.30
+    "@swc/core-linux-arm64-gnu": 1.16.30
+    "@swc/core-linux-arm64-musl": 1.16.30
+    "@swc/core-linux-ppc64-gnu": 1.16.30
+    "@swc/core-linux-s390x-gnu": 1.16.30
+    "@swc/core-linux-x64-gnu": 1.16.30
+    "@swc/core-linux-x64-musl": 1.16.30
+    "@swc/core-win32-arm64-msvc": 1.16.30
+    "@swc/core-win32-ia32-msvc": 1.16.30
+    "@swc/core-win32-x64-msvc": 1.16.30
     "@swc/counter": ^0.1.3
     "@swc/types": ^0.1.28
   peerDependencies:
@@ -556,7 +556,7 @@ __metadata:
   peerDependenciesMeta:
     "@swc/helpers":
       optional: true
-  checksum: 323e86dccd2e0a755d9705c864ae8a9609b103b097ec7be9bab9fc9f9d638d5dd7746f9db85d1cb4df853e42ba6b4f85189a8858c7340649897e6c9cb3fddce7
+  checksum: 2e798d778a0136ed1b14489ca773e8e6d5ba4ce09b557236c97e1be458eae3370660ff690e9a3d338bfd17c8f34e9a41dfab234299d393f69ace5ad5167205ce
   languageName: node
   linkType: hard
 
@@ -635,11 +635,11 @@ __metadata:
   linkType: hard
 
 "@types/node@npm:*, @types/node@npm:^26.6.6":
-  version: 26.6.6
-  resolution: "@types/node@npm:26.6.6"
+  version: 26.6.11
+  resolution: "@types/node@npm:26.6.11"
   dependencies:
     undici-types: ~8.9.0
-  checksum: e937cc3f4181fb2147241e3bacbd81f57c5e20c47eaa2f79b937908f45170ef8e751dfa62f5ebaff75953eca5f9158ed43363d7360ab5034d7985e5f8c4b6d1f
+  checksum: 9838a7dfa47e00398000c49521c5c886ff6792d73d17415143cd46d948033baa01dd9f8afefcb4e22b3dc4cee1fec8d5e4701cd25e046a5194e9dc29540ff14c
   languageName: node
   linkType: hard
 
@@ -866,9 +866,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@yao-pkg/pkg-fetch@npm:3.6.8":
-  version: 3.6.8
-  resolution: "@yao-pkg/pkg-fetch@npm:3.6.8"
+"@yao-pkg/pkg-fetch@npm:3.6.10":
+  version: 3.6.10
+  resolution: "@yao-pkg/pkg-fetch@npm:3.6.10"
   dependencies:
     picocolors: ^1.1.0
     progress: ^2.0.3
@@ -878,20 +878,20 @@ __metadata:
     yargs: ^16.2.0
   bin:
     pkg-fetch: lib-es5/bin.js
-  checksum: 1b68b18d94428f0046df2fa6487e9cedf41ae647f8f24bf1fe482e1f6936162337a30ed6fe1f4dd445ba60e29557e6ccc942addb6e20ab9af0cd69a896bfa3e1
+  checksum: c0794e6000afae09e15c77686216d331d922397d031bf75715ce0624a4ababbcb1927bb9bb45f2fd824f38a39ccc6f23b6b6728a20769a6aded0fee47b784356
   languageName: node
   linkType: hard
 
 "@yao-pkg/pkg@npm:^6.26.0":
-  version: 6.26.0
-  resolution: "@yao-pkg/pkg@npm:6.26.0"
+  version: 6.26.3
+  resolution: "@yao-pkg/pkg@npm:6.26.3"
   dependencies:
     "@babel/generator": ^7.23.0
     "@babel/parser": ^7.23.0
     "@babel/traverse": ^7.23.0
     "@babel/types": ^7.23.0
     "@roberts_lando/vfs": ^0.4.0
-    "@yao-pkg/pkg-fetch": 3.6.8
+    "@yao-pkg/pkg-fetch": 3.6.10
     esbuild: ^0.28.1
     into-stream: ^9.1.0
     multistream: ^4.1.0
@@ -907,7 +907,7 @@ __metadata:
     unzipper: ^0.12.3
   bin:
     pkg: lib-es5/bin.js
-  checksum: a51f4f0bae5e4e128b6314585c5a2cd93fe472de24c9e9b7db5abbe615bed902932aefba0868252691e8dba011a506fdb94c42dbf14de9ac93019abe44c2d676
+  checksum: b5a541c588c2d5970c96d9db0c7f8285afc6ade8e1ae5b939b0384519e23b0c58a2dfa9a4a7ded732dbbaa336de831e7aa086e30af8ddb3eed29e234ae2d7ba9
   languageName: node
   linkType: hard
 
@@ -1509,13 +1509,13 @@ __metadata:
   linkType: hard
 
 "cross-spawn@npm:^7.0.3, cross-spawn@npm:^7.0.6":
-  version: 7.0.6
-  resolution: "cross-spawn@npm:7.0.6"
+  version: 7.1.2
+  resolution: "cross-spawn@npm:7.1.2"
   dependencies:
     path-key: ^3.1.0
     shebang-command: ^2.0.0
     which: ^2.0.1
-  checksum: 8d306efacaf6f3f60e0224c287664093fa9185680b2d195852ba9a863f85d02dcc737094c6e512175f8ee0161f9b87c73c6826034c2422e39de7d6569cf4503b
+  checksum: 9ec12ad4100a390e5601f71797cc8fce29ce070e143adae9b08f0bd36a8159b5f10a341d425e35e5ed1c8eb1340b1cf7efeb7eaa01ef5f69aade700d8c3ad356
   languageName: node
   linkType: hard
 
@@ -2666,11 +2666,11 @@ __metadata:
   linkType: hard
 
 "prettier@npm:^3.10.1":
-  version: 3.10.1
-  resolution: "prettier@npm:3.10.1"
+  version: 3.10.2
+  resolution: "prettier@npm:3.10.2"
   bin:
     prettier: bin/prettier.cjs
-  checksum: 2695a99d0918ccea3ea643fb2788e8bd61e40e0544561c2674b91645f3f658e7402f4479a6af195de4537616982b5ae29105ec1b5021b1b43f1a3c3b9b92d805
+  checksum: b3be87f3c4464c2a825b2a5b6460ee94a4aa3e017021e9a7c44b79b092d738fdbe85cc4108543c29e434ad0c7de2574910980420028d5a4b75773c3f82146ab2
   languageName: node
   linkType: hard
 

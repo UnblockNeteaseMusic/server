@@ -6,11 +6,11 @@
 
 buildNpmPackage {
   pname = "yao-pkg";
-  version = "6.26.0";
+  version = "6.26.3";
 
   src = ./.;
 
-  npmDepsHash = "sha256-9/RxnkdUWRDwl520tyicZWSMhWQCEW/6tqC3Bl4itLQ=";
+  npmDepsHash = "sha256-DeGi7xlyvpTi+XJ9bj1LXC6tNbS4EwHuE/doyr9bp00=";
   npmFlags = [ "--ignore-scripts" ];
   dontNpmBuild = true;
 
