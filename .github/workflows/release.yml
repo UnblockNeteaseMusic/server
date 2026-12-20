@@ -178,7 +178,7 @@ jobs:
                       ${{ env.IMAGE }}:latest
                       ${{ env.IMAGE }}:release
                       ${{ env.IMAGE }}:${{ github.event.release.tag_name }}
-            - uses: DeterminateSystems/determinate-nix-action@d807decd753207f0fad037e6bef17ded35c92b04 # v3.24.5
+            - uses: DeterminateSystems/determinate-nix-action@cd3e3d6d91e9e7ba9b416a3ad5e5ea1fbc2c072f # v3.25.0
             - name: Sign the image by its digest
               run: nix develop -c cosign sign --yes "${IMAGE}@${DIGEST}"
               env:
