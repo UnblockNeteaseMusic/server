@@ -288,6 +288,8 @@ checknetisolation loopbackexempt -a -n="1F8B0F94.122165AE053F_j2p0p5q0044a6"
 
 > 使用此方法必须监听 80 端口 `-p 80`
 >
+> **部分 Windows 3.x 客户端无法正常使用 hosts 方式**：如果出现无法联网或 HTTPS 流量解密失败，请改用[方法 2](#方法-2-设置代理)的 PAC/系统代理，并确认已安装证书。从 hosts 方式切换时，请删除此前添加的 hosts 规则。Windows 2.x 客户端仍可使用本方法（见 [#1658](https://github.com/UnblockNeteaseMusic/server/issues/1658)）。
+>
 > **若在本机运行程序**，请指定网易云服务器 IP `-f xxx.xxx.xxx.xxx` (可在修改 hosts 前通过 `ping music.163.com` 获得) **或** 使用代理 `-u http(s)://xxx.xxx.xxx.xxx:xxx`，以防请求死循环
 >
 > **Android 客户端下修改 hosts 无法直接使用**，原因和解决方法详见[云音乐安卓又搞事啦](https://jixun.moe/post/netease-android-hosts-bypass/)，[安卓免 root 绕过网易云音乐 IP 限制](https://jixun.moe/post/android-block-netease-without-root/)
