@@ -1626,13 +1626,13 @@ __metadata:
   languageName: node
   linkType: hard
 
-"enhanced-resolve@npm:^5.27.0":
-  version: 5.27.0
-  resolution: "enhanced-resolve@npm:5.27.0"
+"enhanced-resolve@npm:^5.27.2":
+  version: 5.27.3
+  resolution: "enhanced-resolve@npm:5.27.3"
   dependencies:
     graceful-fs: ^4.2.4
     tapable: ^2.3.3
-  checksum: 6a037b214e6d29f2136c80e90444938d1314b0ffb9744e7da3f8353292c747e752f547e630e5108385dcceaa6ddba7599063c4825d1ceed21887b4dab834734e
+  checksum: 4cac3c9effa1502d89e42a676d9cd1c9e422458b4bd75f4b5c662e4c5eb4fdb74ef540e67862d532fab44f6dd2632c3749263fcb83e8c79f2cd40cae6cb2c0da
   languageName: node
   linkType: hard
 
@@ -2317,9 +2317,9 @@ __metadata:
   languageName: node
   linkType: hard
 
-"minimizer-webpack-plugin@npm:^5.14.0":
-  version: 5.14.1
-  resolution: "minimizer-webpack-plugin@npm:5.14.1"
+"minimizer-webpack-plugin@npm:^5.16.1":
+  version: 5.16.2
+  resolution: "minimizer-webpack-plugin@npm:5.16.2"
   dependencies:
     jest-worker: ^27.4.5
     schema-utils: ^4.8.5
@@ -2359,7 +2359,7 @@ __metadata:
       optional: true
     uglify-js:
       optional: true
-  checksum: f27574dcc526f24208c768686e7a0d592ee2d5e3fc2746b0a43b3dab80b1a2a6e1b8dcc3b32f57449a0988cc9a9242e570f940f41082d3bd37b14fc2cf398a88
+  checksum: 536eafda94fb166ed39beed87e917d74410c56cdd4ee3e9d0f3011ccef31648993e3303ae392d78ecadfd17a66598ea49ea1fda740561c107be0ae5a10b5fbbd
   languageName: node
   linkType: hard
 
@@ -2923,7 +2923,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"schema-utils@npm:^4.3.0, schema-utils@npm:^4.8.2, schema-utils@npm:^4.8.5":
+"schema-utils@npm:^4.3.0, schema-utils@npm:^4.8.5":
   version: 4.8.5
   resolution: "schema-utils@npm:4.8.5"
   dependencies:
@@ -2939,6 +2939,25 @@ __metadata:
   bin:
     schema-utils: bin/schema-utils.js
   checksum: ce7fb31d647ac3b47616e1d36552015109f6127aeae26067d2eb3c13fed930c322f837cdef650ebdf546da9145e9e97c09c8a089129c65c94bd96f15c698a6fc
+  languageName: node
+  linkType: hard
+
+"schema-utils@npm:^4.8.7":
+  version: 4.8.7
+  resolution: "schema-utils@npm:4.8.7"
+  dependencies:
+    "@types/json-schema": ^7.0.15
+    ajv: ^8.20.0
+    ajv-formats: ^3.0.1
+    ajv-keywords: ^5.1.0
+  peerDependencies:
+    webpack: ^5.0.0
+  peerDependenciesMeta:
+    webpack:
+      optional: true
+  bin:
+    schema-utils: bin/schema-utils.js
+  checksum: a5f4be2d19c752d5723bda726d4a37a00e19a15ed7c5858f7187fd934b2157bb1821bd2618384d8dbd97fae935fdd86394aed7e6089aa6c283096cf7a40c6071
   languageName: node
   linkType: hard
 
@@ -3180,10 +3199,17 @@ __metadata:
   languageName: node
   linkType: hard
 
-"tapable@npm:^2.3.3, tapable@npm:^2.3.4":
+"tapable@npm:^2.3.3":
   version: 2.3.4
   resolution: "tapable@npm:2.3.4"
   checksum: 51c3b099cc4116c0e469576332fddab2d9662472851d579395ef67611bcb2bee0689bbfbdb7497bc0e2fc052c12f473d238fdb112fa07ec50bdea99c2feecb39
+  languageName: node
+  linkType: hard
+
+"tapable@npm:^2.3.5":
+  version: 2.3.6
+  resolution: "tapable@npm:2.3.6"
+  checksum: 03d42f4aba07b239ba8b616c7d3c087b187b836409084e8520570880048506dce40f250e12749067fd813edb285f0c8680bcc5877a10f96660fb0d0100219b22
   languageName: node
   linkType: hard
 
@@ -3535,16 +3561,16 @@ __metadata:
   languageName: node
   linkType: hard
 
-"webpack-sources@npm:^3.7.1":
-  version: 3.7.1
-  resolution: "webpack-sources@npm:3.7.1"
-  checksum: 773052db806b0964741f77581d93b2e139936f1ffd09d827034c69e18e3305c7deb2da888100e762deeac584bde4b8d727b90a378cf9712f0f5effd7d0c217ae
+"webpack-sources@npm:^3.8.0":
+  version: 3.8.1
+  resolution: "webpack-sources@npm:3.8.1"
+  checksum: 145805893797703f3ed918d1675557d16a3320e949e311743b413aef721fd90d403fecc407386765fd1ed3761a0f59e3450d66d5754463f5b18b02e003405173
   languageName: node
   linkType: hard
 
 "webpack@npm:^5.113.0":
-  version: 5.113.0
-  resolution: "webpack@npm:5.113.0"
+  version: 5.114.4
+  resolution: "webpack@npm:5.114.4"
   dependencies:
     "@types/estree": ^1.0.8
     "@types/json-schema": ^7.0.15
@@ -3553,21 +3579,21 @@ __metadata:
     "@webassemblyjs/wasm-parser": ^1.14.1
     browserslist: ^4.28.1
     chrome-trace-event: ^1.0.2
-    enhanced-resolve: ^5.27.0
+    enhanced-resolve: ^5.27.2
     events: ^3.2.0
     graceful-fs: ^4.2.11
     mime-db: ^1.54.0
-    minimizer-webpack-plugin: ^5.14.0
-    schema-utils: ^4.8.2
-    tapable: ^2.3.4
+    minimizer-webpack-plugin: ^5.16.1
+    schema-utils: ^4.8.7
+    tapable: ^2.3.5
     watchpack: ^2.6.4
-    webpack-sources: ^3.7.1
+    webpack-sources: ^3.8.0
   peerDependenciesMeta:
     webpack-cli:
       optional: true
   bin:
     webpack: bin/webpack.js
-  checksum: 88cfda028b6e0df7a377369748483401faab731f9e75314bd46a070792750dc501e37f2cf22049a617edabfa0a64f165b11e9931d689f6fcc80b71e2d7c304c6
+  checksum: 0ffe29e0f1a9eda85ee85c2a272373e8816941175b1004b19067f8e83ca08ae652c6e24a755e7a058de63930199ff56ca0134d8ac9c6afc607966aecb9e3d0a4
   languageName: node
   linkType: hard
 
