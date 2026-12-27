@@ -3488,8 +3488,8 @@ __metadata:
   linkType: hard
 
 "webpack-cli@npm:^7.3.1":
-  version: 7.3.1
-  resolution: "webpack-cli@npm:7.3.1"
+  version: 7.3.4
+  resolution: "webpack-cli@npm:7.3.4"
   dependencies:
     "@discoveryjs/json-ext": ^1.1.0
     commander: ^14.0.3
@@ -3498,7 +3498,7 @@ __metadata:
     rechoir: ^1.0.0
     webpack-merge: ^6.0.1
   peerDependencies:
-    "@bomb.sh/tab": ^0.0.22
+    "@bomb.sh/tab": ~0.0.22
     js-yaml: ^4.0.0 || ^5.0.0
     json5: ^2.2.3
     toml: ^3.0.0 || ^4.0.0 || ^5.0.0
@@ -3520,7 +3520,7 @@ __metadata:
       optional: true
   bin:
     webpack-cli: bin/cli.js
-  checksum: aeeebea754cf0b36a1737e4e242ed5b44faa74f9a3e449a210ae2671004135819d0805fabf702e10f83638c3fc47b86064642a9ccbf57dc81edf093f31287454
+  checksum: c2108608ebd3bfbcdc045a5d4325100a07468872b4a7b1a297e81a0b36bba0a1be22f3f6f3c94306fc9367d0beafc64c2cec72e09e6687036e5d56ed2e1385a3
   languageName: node
   linkType: hard
 
